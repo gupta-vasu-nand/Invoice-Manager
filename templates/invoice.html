@@ -1,0 +1,333 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bill of Supply</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 10mm;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        font-size: 11.5px;
+        line-height: 1.3;
+      }
+
+      .invoice-container {
+        width: 100%;
+        max-width: 190mm;
+        border: 2px solid #000;
+        background: white;
+        margin: 0 auto;
+      }
+
+      .title {
+        text-align: center;
+        font-weight: bold;
+        font-size: 18px;
+        padding: 8px 0;
+        border-bottom: 2px solid #000;
+        text-transform: uppercase;
+        background: #f0f0f0;
+      }
+
+      .top-section {
+        display: flex;
+        min-height: 70mm;
+      }
+
+      .left-section {
+        width: 105mm;
+        border-right: 2px solid #000;
+        padding: 6px 8px;
+        box-sizing: border-box;
+      }
+
+      .right-section {
+        width: 85mm;
+      }
+
+      .right-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .right-table td {
+        border-left: 2px solid #000;
+        border-bottom: 2px solid #000;
+        padding: 4px 6px;
+        height: 11mm;
+        vertical-align: top;
+      }
+
+      .right-table td:first-child {
+        border-left: none;
+      }
+
+      .goods-table {
+        width: 100%;
+        border-collapse: collapse;
+        border-top: 2px solid #000;
+      }
+
+      .goods-table th,
+      .goods-table td {
+        border: 2px solid #000;
+        padding: 4px 3px;
+      }
+
+      .goods-table th {
+        background: #f0f0f0;
+        font-weight: bold;
+        text-align: center;
+      }
+
+      .col-desc {
+        width: 92mm;
+        text-align: left;
+      }
+      .col-qty {
+        width: 22mm;
+        text-align: right;
+      }
+      .col-rate {
+        width: 22mm;
+        text-align: right;
+      }
+      .col-unit {
+        width: 12mm;
+        text-align: center;
+      }
+      .col-amt {
+        width: 32mm;
+        text-align: right;
+      }
+
+      .large-space td {
+        height: 60mm;
+        border-bottom: 2px solid #000;
+      }
+
+      .total-row td {
+        font-weight: bold;
+        border-top: 2px solid #000;
+      }
+
+      .total-row td:first-child {
+        text-align: right;
+      }
+
+      .amount-words {
+        border-top: 2px solid #000;
+        border-bottom: 2px solid #000;
+        padding: 6px 8px;
+        min-height: 18mm;
+      }
+
+      .bottom-section {
+        display: flex;
+        border-top: 2px solid #000;
+        min-height: 42mm;
+      }
+
+      .bottom-left {
+        width: 115mm;
+        padding: 6px 8px;
+        border-right: 2px solid #000;
+        line-height: 1.4;
+      }
+
+      .bottom-right {
+        width: 75mm;
+        padding: 6px 8px;
+        text-align: right;
+      }
+
+      .footer-note {
+        text-align: center;
+        border-top: 2px solid #000;
+        padding: 4px;
+        font-size: 10px;
+        background: #f0f0f0;
+      }
+
+      strong {
+        font-weight: 700;
+      }
+
+      /* New styles for separation */
+      .company-details {
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+      }
+
+      .consignee-section {
+        margin-top: 8px;
+        padding-top: 4px;
+      }
+
+      .consignee-label {
+        font-weight: bold;
+        color: #333;
+        background: #f0f0f0;
+        padding: 2px 4px;
+        margin-bottom: 6px;
+        display: inline-block;
+        border-left: 4px solid #000;
+      }
+
+      .email-field {
+        margin-bottom: 10px;
+        padding-bottom: 6px;
+      }
+
+      .separator-line {
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(to right, #333, #999, #333);
+        margin: 10px 0 8px 0;
+      }
+
+      .consignee-details {
+        background: #f9f9f9;
+        padding: 6px;
+        border-left: 3px solid #666;
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="invoice-container">
+      <div class="title">BILL OF SUPPLY</div>
+
+      <div class="top-section">
+        <div class="left-section">
+          <!-- Company Details Section -->
+          <div class="company-details">
+            <strong>{{companyName}}</strong><br />
+            {{companyAddressLine1}}<br />
+            {{companyAddressLine2}}<br />
+            {{companyAddressLine3}}<br />
+            Contact: {{companyContact}}<br />
+            <div class="email-field">E-mail : {{companyEmail}}</div>
+          </div>
+
+          <!-- Clear Separation Line -->
+          <div class="separator-line"></div>
+
+          <!-- Consignee Section -->
+          <div class="consignee-section">
+            <div class="consignee-label">CONSIGNEE DETAILS</div>
+            <div class="consignee-details">
+              <strong>{{consigneeName}}</strong><br />
+              {{consigneeAddress1}}<br />
+              {{consigneeAddress2}}<br />
+              {{consigneeAddress3}}<br />
+              GSTIN : {{consigneeGST}}<br />
+              STATE : {{consigneeState}}
+            </div>
+          </div>
+        </div>
+
+        <div class="right-section">
+          <table class="right-table">
+            <tr>
+              <td><strong>Invoice No.</strong><br />{{invoiceNo}}</td>
+              <td><strong>Dated</strong><br />{{invoiceDate}}</td>
+            </tr>
+            <tr>
+              <td><strong>Delivery Note</strong><br />{{deliveryNote}}</td>
+              <td>
+                <strong>Mode/Terms of Payment</strong><br />{{paymentMode}}
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Supplier's Ref.</strong><br />{{supplierRef}}</td>
+              <td>
+                <strong>Other Reference(s)</strong><br />{{otherReference}}
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Buyer's Order No.</strong><br />{{buyerOrderNo}}</td>
+              <td><strong>Dated</strong><br />{{buyerOrderDate}}</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Despatch Document No.</strong><br />{{dispatchDocNo}}
+              </td>
+              <td><strong>Dated</strong><br />{{dispatchDate}}</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Despatched through</strong><br />{{transportName}}
+              </td>
+              <td><strong>Destination</strong><br />{{destination}}</td>
+            </tr>
+            <tr>
+              <td colspan="2">
+                <strong>Terms of Delivery</strong><br />
+                FOR {{destination}}<br />
+                E-WAY : {{ewayNumber}}
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <table class="goods-table">
+        <thead>
+          <tr>
+            <th class="col-desc">Description of Goods</th>
+            <th class="col-qty">Quantity</th>
+            <th class="col-rate">Rate</th>
+            <th class="col-unit">Per</th>
+            <th class="col-amt">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{itemsRows}}
+          <tr class="large-space">
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr class="total-row">
+            <td style="text-align: right">Total</td>
+            <td class="col-qty">{{totalQuantity}}</td>
+            <td class="col-rate"></td>
+            <td class="col-unit"></td>
+            <td class="col-amt">{{totalAmount}}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="amount-words">
+        <strong>Amount Chargeable (in words)</strong><br />
+        <strong>{{amountInWords}}</strong>
+      </div>
+
+      <div class="bottom-section">
+        <div class="bottom-left">
+          Company's VAT TIN : {{vatTin}}<br />
+          Company's CST No. : {{cstNo}}<br /><br />
+          Buyer's TIN/Sales Tax No. : {{buyerTin}}<br /><br />
+          Declaration<br />
+          All Subject To shahjahanpur Jurisdiction Bank Name :-<br />
+          {{bankName}} BRANCH - {{bankBranch}}, RTGS - {{bankRTGS}} ACCOUNT NO -
+          {{bankAccountNo}}
+        </div>
+        <div class="bottom-right">
+          for <strong>{{companyName}}</strong><br /><br /><br /><br />
+          Authorised Signatory
+        </div>
+      </div>
+
+      <div class="footer-note">This is a Computer Generated Invoice</div>
+    </div>
+  </body>
+</html>

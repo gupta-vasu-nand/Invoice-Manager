@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice {{invoiceNo}}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: white;
+            color: #1e293b;
+            line-height: 1.5;
+            padding: 2rem;
+        }
+        
+        .invoice-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .invoice-header {
+            background: linear-gradient(135deg, #4361ee 0%, #3f37c9 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .invoice-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .invoice-header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        
+        .invoice-body {
+            padding: 2rem;
+        }
+        
+        .party-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .party-box h3 {
+            color: #4361ee;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.75rem;
+        }
+        
+        .party-box p {
+            margin-bottom: 0.25rem;
+            color: #475569;
+        }
+        
+        .party-box strong {
+            color: #1e293b;
+        }
+        
+        .items-section {
+            margin-bottom: 2rem;
+        }
+        
+        .items-section h3 {
+            color: #1e293b;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1rem;
+        }
+        
+        th {
+            background: #f8fafc;
+            padding: 0.75rem;
+            text-align: left;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #475569;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+        }
+        
+        tfoot td {
+            background: #f8fafc;
+            font-weight: 600;
+        }
+        
+        .amount-words {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border-left: 4px solid #4361ee;
+            font-style: italic;
+        }
+        
+        .footer-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            padding-top: 1rem;
+            border-top: 2px solid #e2e8f0;
+        }
+        
+        .footer-box h4 {
+            color: #64748b;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-box p {
+            color: #1e293b;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        @media print {
+            body {
+                padding: 0;
+            }
+            .invoice-container {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice-container">
+        <div class="invoice-header">
+            <h1>INVOICE</h1>
+            <p>#{{invoiceNo}}</p>
+        </div>
+        
+        <div class="invoice-body">
+            <div class="party-details">
+                <div class="party-box">
+                    <h3>Company Details</h3>
+                    <p><strong>{{companyName}}</strong></p>
+                    <p>{{companyAddress}}</p>
+                    <p><strong>Phone:</strong> {{companyContact}}</p>
+                    <p><strong>Email:</strong> {{companyEmail}}</p>
+                </div>
+                
+                <div class="party-box">
+                    <h3>Consignee Details</h3>
+                    <p><strong>{{consigneeName}}</strong></p>
+                    <p>{{consigneeAddress}}</p>
+                    <p><strong>GST:</strong> {{consigneeGST}}</p>
+                    <p><strong>State:</strong> {{consigneeState}}</p>
+                </div>
+            </div>
+            
+            <div class="items-section">
+                <h3>Invoice Items</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Quantity</th>
+                            <th>Rate</th>
+                            <th>Unit</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{items}}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="4" style="text-align: right"><strong>Total:</strong></td>
+                            <td><strong>{{totalAmount}}</strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            
+            <div class="amount-words">
+                <strong>Amount in words:</strong> {{amountInWords}}
+            </div>
+            
+            <div class="footer-details">
+                <div class="footer-box">
+                    <h4>Bank Details</h4>
+                    <p><strong>{{bankName}}</strong></p>
+                    <p>Branch: {{bankBranch}}</p>
+                    <p>RTGS: {{bankRTGS}}</p>
+                    <p>A/c No: {{bankAccountNo}}</p>
+                </div>
+                
+                <div class="footer-box">
+                    <h4>Tax Details</h4>
+                    <p>VAT TIN: {{vatTin}}</p>
+                    <p>CST No: {{cstNo}}</p>
+                    <p>Buyer TIN: {{buyerTin}}</p>
+                </div>
+                
+                <div class="footer-box">
+                    <h4>Shipment Details</h4>
+                    <p>Transport: {{transportName}}</p>
+                    <p>Destination: {{destination}}</p>
+                    <p>E-Way: {{ewayNumber}}</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem; text-align: right; font-size: 0.85rem; color: #94a3b8;">
+                <p>Generated on {{invoiceDate}}</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice Management System - Create Invoice</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1><i class="fas fa-plus-circle"></i> Create New Invoice</h1>
+        <div class="nav-links">
+          <a href="/dashboard.html" class="btn">
+            <i class="fas fa-chart-line"></i> Dashboard
+          </a>
+          <a href="/" class="btn btn-primary">
+            <i class="fas fa-plus-circle"></i> New Invoice
+          </a>
+          <a href="/list.html" class="btn">
+            <i class="fas fa-list"></i> List View
+          </a>
+        </div>
+      </div>
+
+      <div class="notification" id="notification"></div>
+
+      <form id="invoiceForm" class="invoice-form">
+        <!-- Company Details Section -->
+        <div class="card">
+          <h2 class="card-title">
+            <i class="fas fa-building"></i> Company Details
+          </h2>
+          <div class="form-grid">
+            <div class="form-group autocomplete-container">
+              <label for="companyName">Company Name</label>
+              <input
+                type="text"
+                id="companyName"
+                name="companyName"
+                class="form-control"
+                autocomplete="off"
+                placeholder="Enter company name"
+              />
+              <div id="companySuggestions" class="suggestions-box"></div>
+            </div>
+            <div class="form-group">
+              <label for="companyAddressLine1">Address Line 1</label>
+              <input
+                type="text"
+                id="companyAddressLine1"
+                name="companyAddressLine1"
+                class="form-control"
+                placeholder="Street address"
+              />
+            </div>
+            <div class="form-group">
+              <label for="companyAddressLine2">Address Line 2</label>
+              <input
+                type="text"
+                id="companyAddressLine2"
+                name="companyAddressLine2"
+                class="form-control"
+                placeholder="Area/Locality"
+              />
+            </div>
+            <div class="form-group">
+              <label for="companyAddressLine3">Address Line 3</label>
+              <input
+                type="text"
+                id="companyAddressLine3"
+                name="companyAddressLine3"
+                class="form-control"
+                placeholder="City/State"
+              />
+            </div>
+            <div class="form-group">
+              <label for="companyContact">Contact</label>
+              <input
+                type="text"
+                id="companyContact"
+                name="companyContact"
+                class="form-control"
+                placeholder="Phone number"
+              />
+            </div>
+            <div class="form-group">
+              <label for="companyEmail">Email</label>
+              <input
+                type="email"
+                id="companyEmail"
+                name="companyEmail"
+                class="form-control"
+                placeholder="Email address"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Consignee Details Section -->
+        <div class="card">
+          <h2 class="card-title">
+            <i class="fas fa-user"></i> Consignee Details
+          </h2>
+          <div class="form-grid">
+            <div class="form-group autocomplete-container">
+              <label for="consigneeName">Consignee Name *</label>
+              <input
+                type="text"
+                id="consigneeName"
+                name="consigneeName"
+                class="form-control"
+                required
+                autocomplete="off"
+                placeholder="Enter consignee name"
+              />
+              <div id="consigneeSuggestions" class="suggestions-box"></div>
+            </div>
+            <div class="form-group">
+              <label for="consigneeAddress1">Address Line 1</label>
+              <input
+                type="text"
+                id="consigneeAddress1"
+                name="consigneeAddress1"
+                class="form-control"
+                placeholder="Street address"
+              />
+            </div>
+            <div class="form-group">
+              <label for="consigneeAddress2">Address Line 2</label>
+              <input
+                type="text"
+                id="consigneeAddress2"
+                name="consigneeAddress2"
+                class="form-control"
+                placeholder="Area/Locality"
+              />
+            </div>
+            <div class="form-group">
+              <label for="consigneeAddress3">Address Line 3</label>
+              <input
+                type="text"
+                id="consigneeAddress3"
+                name="consigneeAddress3"
+                class="form-control"
+                placeholder="City/State"
+              />
+            </div>
+            <div class="form-group">
+              <label for="consigneeGST">GSTIN</label>
+              <input
+                type="text"
+                id="consigneeGST"
+                name="consigneeGST"
+                class="form-control"
+                placeholder="GST number"
+              />
+            </div>
+            <div class="form-group">
+              <label for="consigneeState">State</label>
+              <input
+                type="text"
+                id="consigneeState"
+                name="consigneeState"
+                class="form-control"
+                placeholder="State name"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Invoice Details Section -->
+        <div class="card">
+          <h2 class="card-title">
+            <i class="fas fa-file-invoice"></i> Invoice Details
+          </h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="invoiceDate">Invoice Date</label>
+              <input
+                type="date"
+                id="invoiceDate"
+                name="invoiceDate"
+                class="form-control"
+              />
+            </div>
+            <div class="form-group">
+              <label for="deliveryNote">Delivery Note</label>
+              <input
+                type="text"
+                id="deliveryNote"
+                name="deliveryNote"
+                class="form-control"
+                placeholder="Delivery note number"
+              />
+            </div>
+            <div class="form-group">
+              <label for="paymentMode">Payment Mode</label>
+              <input
+                type="text"
+                id="paymentMode"
+                name="paymentMode"
+                class="form-control"
+                placeholder="Cash/Cheque/Online"
+              />
+            </div>
+            <div class="form-group">
+              <label for="supplierRef">Supplier Ref</label>
+              <input
+                type="text"
+                id="supplierRef"
+                name="supplierRef"
+                class="form-control"
+                placeholder="Supplier reference"
+              />
+            </div>
+            <div class="form-group">
+              <label for="otherReference">Other Reference</label>
+              <input
+                type="text"
+                id="otherReference"
+                name="otherReference"
+                class="form-control"
+                placeholder="Other reference"
+              />
+            </div>
+            <div class="form-group">
+              <label for="buyerOrderNo">Buyer Order No</label>
+              <input
+                type="text"
+                id="buyerOrderNo"
+                name="buyerOrderNo"
+                class="form-control"
+                placeholder="Buyer order number"
+              />
+            </div>
+            <div class="form-group">
+              <label for="buyerOrderDate">Buyer Order Date</label>
+              <input
+                type="date"
+                id="buyerOrderDate"
+                name="buyerOrderDate"
+                class="form-control"
+              />
+            </div>
+            <div class="form-group">
+              <label for="dispatchDocNo">Dispatch Doc No</label>
+              <input
+                type="text"
+                id="dispatchDocNo"
+                name="dispatchDocNo"
+                class="form-control"
+                placeholder="Dispatch document number"
+              />
+            </div>
+            <div class="form-group">
+              <label for="dispatchDate">Dispatch Date</label>
+              <input
+                type="date"
+                id="dispatchDate"
+                name="dispatchDate"
+                class="form-control"
+              />
+            </div>
+            <div class="form-group">
+              <label for="transportName">Transport Number</label>
+              <input
+                type="text"
+                id="transportName"
+                name="transportName"
+                class="form-control"
+                placeholder="Vehicle/Transport number"
+              />
+            </div>
+            <div class="form-group">
+              <label for="destination">Destination</label>
+              <input
+                type="text"
+                id="destination"
+                name="destination"
+                class="form-control"
+                placeholder="Destination place"
+              />
+            </div>
+            <div class="form-group">
+              <label for="ewayNumber">E-Way Number</label>
+              <input
+                type="text"
+                id="ewayNumber"
+                name="ewayNumber"
+                class="form-control"
+                placeholder="E-way bill number"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Items Section -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fas fa-boxes"></i> Items</h2>
+            <div class="button-group">
+              <button type="button" class="btn btn-primary" id="addItemBtn">
+                <i class="fas fa-plus"></i> Add Item
+              </button>
+              <button type="button" class="btn" id="autoFillBtn">
+                <i class="fas fa-copy"></i> Auto Fill From Last
+              </button>
+            </div>
+          </div>
+
+          <div class="items-table-container">
+            <table class="items-table" id="itemsTable">
+              <thead>
+                <tr>
+                  <th>Description</th>
+                  <th>Quantity</th>
+                  <th>Rate (₹)</th>
+                  <th>Unit</th>
+                  <th>Amount (₹)</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="itemsBody">
+                <!-- Items will be added here dynamically -->
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="4" style="text-align: right">
+                    <strong>Total:</strong>
+                  </td>
+                  <td><strong id="totalAmountDisplay">₹ 0.00</strong></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td colspan="6" id="amountInWordsDisplay"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tax Details Section -->
+        <div class="card">
+          <h2 class="card-title"><i class="fas fa-percent"></i> Tax Details</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="vatTin">VAT TIN</label>
+              <input
+                type="text"
+                id="vatTin"
+                name="vatTin"
+                class="form-control"
+                placeholder="VAT TIN number"
+              />
+            </div>
+            <div class="form-group">
+              <label for="cstNo">CST No</label>
+              <input
+                type="text"
+                id="cstNo"
+                name="cstNo"
+                class="form-control"
+                placeholder="CST number"
+              />
+            </div>
+            <div class="form-group">
+              <label for="buyerTin">Buyer TIN</label>
+              <input
+                type="text"
+                id="buyerTin"
+                name="buyerTin"
+                class="form-control"
+                placeholder="Buyer TIN number"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Bank Details Section -->
+        <div class="card">
+          <h2 class="card-title">
+            <i class="fas fa-university"></i> Bank Details
+          </h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="bankName">Bank Name</label>
+              <input
+                type="text"
+                id="bankName"
+                name="bankName"
+                class="form-control"
+                placeholder="Bank name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="bankBranch">Branch</label>
+              <input
+                type="text"
+                id="bankBranch"
+                name="bankBranch"
+                class="form-control"
+                placeholder="Branch name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="bankRTGS">RTGS</label>
+              <input
+                type="text"
+                id="bankRTGS"
+                name="bankRTGS"
+                class="form-control"
+                placeholder="RTGS/IFSC code"
+              />
+            </div>
+            <div class="form-group">
+              <label for="bankAccountNo">Account No</label>
+              <input
+                type="text"
+                id="bankAccountNo"
+                name="bankAccountNo"
+                class="form-control"
+                placeholder="Account number"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-large">
+            <i class="fas fa-save"></i> Save Invoice
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>

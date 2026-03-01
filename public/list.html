@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice Management System - Invoice List</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1><i class="fas fa-list"></i> All Invoices</h1>
+        <div class="nav-links">
+          <a href="/dashboard.html" class="btn">
+            <i class="fas fa-chart-line"></i> Dashboard
+          </a>
+          <a href="/" class="btn">
+            <i class="fas fa-plus-circle"></i> New Invoice
+          </a>
+          <a href="/list.html" class="btn btn-primary">
+            <i class="fas fa-list"></i> List View
+          </a>
+        </div>
+      </div>
+
+      <div class="notification" id="notification"></div>
+
+      <div class="card">
+        <div class="table-header">
+          <h3><i class="fas fa-file-invoice"></i> Invoice List</h3>
+          <div class="table-search">
+            <input
+              type="text"
+              id="tableSearch"
+              placeholder="Search invoices..."
+              class="form-control"
+            />
+            <i class="fas fa-search search-icon-small"></i>
+          </div>
+        </div>
+        <div class="items-table-container">
+          <table class="invoices-table">
+            <thead>
+              <tr>
+                <th>Invoice Number</th>
+                <th>Consignee Name</th>
+                <th>Date</th>
+                <th>Total Amount</th>
+                <th>Exported</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="invoicesBody">
+              <tr>
+                <td colspan="6" style="text-align: center">
+                  <i class="fas fa-spinner fa-spin"></i> Loading...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const notification = document.getElementById("notification");
+      const invoicesBody = document.getElementById("invoicesBody");
+      const tableSearch = document.getElementById("tableSearch");
+
+      function showNotification(message, type = "success") {
+        notification.textContent = message;
+        notification.className = `notification ${type}`;
+        notification.style.display = "block";
+        setTimeout(() => {
+          notification.style.display = "none";
+        }, 3000);
+      }
+
+      function formatCurrency(amount) {
+        return new Intl.NumberFormat("en-IN", {
+          style: "currency",
+          currency: "INR",
+          minimumFractionDigits: 2,
+        }).format(amount);
+      }
+
+      function formatDate(dateString) {
+        if (!dateString) return "N/A";
+        return new Date(dateString).toLocaleDateString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        });
+      }
+
+      async function exportInvoice(id) {
+        try {
+          showNotification("Generating PDF...", "info");
+          const response = await fetch(`/api/invoices/${id}/export`);
+          if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.error || "Export failed");
+          }
+
+          const blob = await response.blob();
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+
+          const contentDisposition = response.headers.get(
+            "Content-Disposition",
+          );
+          const filename = contentDisposition
+            ? contentDisposition.split("filename=")[1].replace(/"/g, "")
+            : "invoice.pdf";
+
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.URL.revokeObjectURL(url);
+
+          showNotification("Invoice exported successfully");
+          loadInvoices();
+        } catch (error) {
+          showNotification(error.message, "error");
+        }
+      }
+
+      async function downloadInvoice(id) {
+        try {
+          const response = await fetch(`/api/invoices/${id}/export`);
+          if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.error || "Download failed");
+          }
+
+          const blob = await response.blob();
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+
+          const contentDisposition = response.headers.get(
+            "Content-Disposition",
+          );
+          const filename = contentDisposition
+            ? contentDisposition.split("filename=")[1].replace(/"/g, "")
+            : "invoice.pdf";
+
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.URL.revokeObjectURL(url);
+        } catch (error) {
+          showNotification(error.message, "error");
+        }
+      }
+
+      function filterInvoices(searchTerm) {
+        const rows = document.querySelectorAll(
+          "#invoicesBody tr:not(.no-results)",
+        );
+        let visibleCount = 0;
+
+        rows.forEach((row) => {
+          if (row.cells && row.cells.length > 1) {
+            const text =
+              row.cells[0].textContent + " " + row.cells[1].textContent;
+            if (text.toLowerCase().includes(searchTerm.toLowerCase())) {
+              row.style.display = "";
+              visibleCount++;
+              // Add animation
+              row.style.animation = "fadeIn 0.3s ease";
+            } else {
+              row.style.display = "none";
+            }
+          }
+        });
+
+        // Show no results message if needed
+        const existingNoResults = document.querySelector(".no-results-row");
+        if (visibleCount === 0 && rows.length > 0) {
+          if (!existingNoResults) {
+            const noResultsRow = document.createElement("tr");
+            noResultsRow.className = "no-results-row";
+            noResultsRow.innerHTML =
+              '<td colspan="6" style="text-align: center; padding: 2rem;"><i class="fas fa-search"></i> No matching invoices found</td>';
+            invoicesBody.appendChild(noResultsRow);
+          }
+        } else if (existingNoResults) {
+          existingNoResults.remove();
+        }
+      }
+
+      // Debounce search for better performance
+      let searchTimeout;
+      if (tableSearch) {
+        tableSearch.addEventListener("input", function () {
+          clearTimeout(searchTimeout);
+          searchTimeout = setTimeout(() => {
+            filterInvoices(this.value);
+          }, 300);
+        });
+      }
+
+      async function loadInvoices() {
+        try {
+          const response = await fetch("/api/invoices");
+          const result = await response.json();
+
+          if (!result.success) {
+            throw new Error(result.error);
+          }
+
+          if (result.data.length === 0) {
+            invoicesBody.innerHTML =
+              '<tr><td colspan="6" style="text-align: center; padding: 3rem;"><i class="fas fa-inbox"></i> No invoices found</td></tr>';
+            return;
+          }
+
+          invoicesBody.innerHTML = result.data
+            .map(
+              (invoice) => `
+                    <tr style="animation: fadeInUp 0.5s ease-out">
+                        <td><strong>${invoice.invoiceNo || "N/A"}</strong></td>
+                        <td>${invoice.consigneeName || "N/A"}</td>
+                        <td>${formatDate(invoice.invoiceDate)}</td>
+                        <td><strong>${formatCurrency(invoice.totalAmount || 0)}</strong></td>
+                        <td>
+                            <span class="status-badge ${invoice.pdfExported ? "status-success" : "status-error"}">
+                                ${invoice.pdfExported ? '<i class="fas fa-check-circle"></i> Exported' : '<i class="fas fa-clock"></i> Pending'}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn btn-small btn-primary" onclick="exportInvoice('${invoice._id}')" title="Export PDF">
+                                <i class="fas fa-file-pdf"></i> Export
+                            </button>
+                            ${
+                              invoice.pdfExported
+                                ? `
+                                <button class="btn btn-small" onclick="downloadInvoice('${invoice._id}')" title="Download PDF">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            `
+                                : ""
+                            }
+                            <button class="btn btn-small" onclick="viewInvoice('${invoice._id}')" title="Quick View">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `,
+            )
+            .join("");
+        } catch (error) {
+          invoicesBody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #f87171; padding: 3rem;"><i class="fas fa-exclamation-circle"></i> Error: ${error.message}</td></tr>`;
+        }
+      }
+
+      // Quick view function
+      window.viewInvoice = function (id) {
+        window.location.href = `/invoice-view.html?id=${id}`;
+      };
+
+      // Load invoices on page load
+      document.addEventListener("DOMContentLoaded", loadInvoices);
+    </script>
+  </body>
+</html>
