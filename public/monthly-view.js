@@ -1,5 +1,4 @@
-// Enhanced Monthly View JavaScript with Glassmorphic Design
-
+// monthly-view.js - Complete file with template-based printing
 let allInvoices = [];
 let currentYear = new Date().getFullYear();
 let currentMonthData = null;
@@ -86,7 +85,7 @@ function setupEventListeners() {
         elements.exportBtn.addEventListener('click', exportCurrentInvoice);
     }
 
-    // Print invoice
+    // Print invoice - Updated to use template
     if (elements.printBtn) {
         elements.printBtn.addEventListener('click', printCurrentInvoice);
     }
@@ -145,9 +144,10 @@ async function loadAllInvoices() {
         
         if (elements.monthsGrid) {
             elements.monthsGrid.innerHTML = `
-                <div class="error-message">
-                    <i class="fas fa-exclamation-circle"></i>
-                    <p>Failed to load invoices. Please try again.</p>
+                <div class="error-message" style="grid-column: 1/-1; text-align: center; padding: 3rem;">
+                    <i class="fas fa-exclamation-circle" style="font-size: 3rem; color: var(--error); margin-bottom: 1rem;"></i>
+                    <h3 style="color: var(--dark); margin-bottom: 1rem;">Failed to load invoices</h3>
+                    <p style="color: var(--gray); margin-bottom: 2rem;">${error.message}</p>
                     <button class="btn btn-primary" onclick="location.reload()">
                         <i class="fas fa-sync-alt"></i> Retry
                     </button>
@@ -247,8 +247,8 @@ function renderMonthlyView() {
                             ` : ''}
                         </div>
                     ` : `
-                        <div class="no-invoices">
-                            <i class="fas fa-calendar-times"></i>
+                        <div class="no-invoices" style="text-align: center; padding: 2rem; color: var(--gray);">
+                            <i class="fas fa-calendar-times" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
                             <p>No invoices</p>
                         </div>
                     `}
@@ -301,24 +301,23 @@ function showMonthModal(month, invoices) {
 
     let invoicesHtml = sortedInvoices.map((inv, index) => `
         <div class="month-invoice-item" onclick="window.viewInvoice('${inv._id}')" 
-             style="animation: slideIn 0.3s ease ${index * 0.05}s forwards; opacity: 0;">
-            <div class="invoice-main-info">
-                <span class="invoice-number">
-                    <i class="fas fa-hashtag"></i> ${inv.invoiceNo || 'N/A'}
-                </span>
-                <span class="invoice-date">
-                    <i class="fas fa-calendar"></i> ${formatDate(inv.invoiceDate)}
-                </span>
-                <span class="invoice-company">
-                    <i class="fas fa-building"></i> ${inv.companyName || 'N/A'}
-                </span>
-                <span class="invoice-consignee">
-                    <i class="fas fa-user"></i> ${inv.consigneeName || 'N/A'}
-                </span>
+             style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border-bottom: 1px solid var(--border); cursor: pointer; transition: all 0.3s ease; animation: slideIn 0.3s ease ${index * 0.05}s forwards; opacity: 0;">
+            <div class="invoice-main-info" style="flex: 1;">
+                <div style="display: flex; gap: 2rem; align-items: center;">
+                    <span class="invoice-number" style="font-weight: 600; color: var(--primary);">
+                        <i class="fas fa-hashtag"></i> ${inv.invoiceNo || 'N/A'}
+                    </span>
+                    <span class="invoice-date" style="color: var(--gray);">
+                        <i class="fas fa-calendar"></i> ${formatDate(inv.invoiceDate)}
+                    </span>
+                    <span class="invoice-company" style="color: var(--dark);">
+                        <i class="fas fa-building"></i> ${inv.companyName || 'N/A'}
+                    </span>
+                </div>
             </div>
-            <div class="invoice-amount-status">
-                <span class="invoice-amount">${formatCurrency(inv.totalAmount || 0)}</span>
-                <span class="invoice-status ${inv.pdfExported ? 'exported' : 'pending'}">
+            <div class="invoice-amount-status" style="display: flex; align-items: center; gap: 1rem;">
+                <span class="invoice-amount" style="font-weight: 600; color: var(--success);">${formatCurrency(inv.totalAmount || 0)}</span>
+                <span class="invoice-status ${inv.pdfExported ? 'exported' : 'pending'}" style="padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.85rem; background: ${inv.pdfExported ? '#d1fae5' : '#fee2e2'}; color: ${inv.pdfExported ? '#065f46' : '#991b1b'};">
                     <i class="fas ${inv.pdfExported ? 'fa-check-circle' : 'fa-clock'}"></i>
                     ${inv.pdfExported ? 'Exported' : 'Pending'}
                 </span>
@@ -328,20 +327,20 @@ function showMonthModal(month, invoices) {
 
     elements.modalContent.innerHTML = `
         <div class="month-invoice-list">
-            <div class="modal-month-header">
-                <h2><i class="fas fa-calendar-alt"></i> ${monthNames[month]} ${currentYear}</h2>
-                <div class="modal-month-stats">
+            <div class="modal-month-header" style="margin-bottom: 2rem;">
+                <h2 style="color: var(--dark); margin-bottom: 1rem;"><i class="fas fa-calendar-alt" style="color: var(--primary);"></i> ${monthNames[month]} ${currentYear}</h2>
+                <div class="modal-month-stats" style="display: flex; gap: 2rem; background: var(--light-gray); padding: 1rem; border-radius: 8px;">
                     <div class="stat-item">
-                        <span class="stat-label">Total Invoices</span>
-                        <span class="stat-value">${invoices.length}</span>
+                        <span class="stat-label" style="display: block; font-size: 0.85rem; color: var(--gray); margin-bottom: 0.25rem;">Total Invoices</span>
+                        <span class="stat-value" style="font-size: 1.2rem; font-weight: 600; color: var(--primary);">${invoices.length}</span>
                     </div>
                     <div class="stat-item">
-                        <span class="stat-label">Total Amount</span>
-                        <span class="stat-value">${formatCurrency(monthTotal)}</span>
+                        <span class="stat-label" style="display: block; font-size: 0.85rem; color: var(--gray); margin-bottom: 0.25rem;">Total Amount</span>
+                        <span class="stat-value" style="font-size: 1.2rem; font-weight: 600; color: var(--success);">${formatCurrency(monthTotal)}</span>
                     </div>
                 </div>
             </div>
-            <div class="invoices-list">
+            <div class="invoices-list" style="max-height: 400px; overflow-y: auto;">
                 ${invoicesHtml}
             </div>
         </div>
@@ -381,31 +380,31 @@ function showInvoiceDetail(invoice) {
     let itemsHtml = '';
     if (invoice.items && invoice.items.length > 0) {
         itemsHtml = `
-            <table class="invoice-items-table">
+            <table class="invoice-items-table" style="width: 100%; border-collapse: collapse; margin: 1rem 0; border: 1px solid var(--border);">
                 <thead>
-                    <tr>
-                        <th>Description</th>
-                        <th>Qty</th>
-                        <th>Rate</th>
-                        <th>Unit</th>
-                        <th>Amount</th>
+                    <tr style="background: var(--light-gray);">
+                        <th style="padding: 0.75rem; text-align: left;">Description</th>
+                        <th style="padding: 0.75rem; text-align: left;">Qty</th>
+                        <th style="padding: 0.75rem; text-align: left;">Rate</th>
+                        <th style="padding: 0.75rem; text-align: left;">Unit</th>
+                        <th style="padding: 0.75rem; text-align: left;">Amount</th>
                     </tr>
                 </thead>
                 <tbody>
                     ${invoice.items.map(item => `
                         <tr>
-                            <td>${item.description || ''}</td>
-                            <td>${item.quantity || 0}</td>
-                            <td>${formatCurrency(item.rate || 0)}</td>
-                            <td>${item.unit || ''}</td>
-                            <td>${formatCurrency(item.amount || 0)}</td>
+                            <td style="padding: 0.75rem; border-bottom: 1px solid var(--border);">${item.description || ''}</td>
+                            <td style="padding: 0.75rem; border-bottom: 1px solid var(--border);">${item.quantity || 0}</td>
+                            <td style="padding: 0.75rem; border-bottom: 1px solid var(--border);">${formatCurrency(item.rate || 0)}</td>
+                            <td style="padding: 0.75rem; border-bottom: 1px solid var(--border);">${item.unit || ''}</td>
+                            <td style="padding: 0.75rem; border-bottom: 1px solid var(--border);">${formatCurrency(item.amount || 0)}</td>
                         </tr>
                     `).join('')}
                 </tbody>
                 <tfoot>
-                    <tr>
-                        <td colspan="4" style="text-align: right"><strong>Total:</strong></td>
-                        <td><strong>${formatCurrency(invoice.totalAmount || 0)}</strong></td>
+                    <tr style="background: var(--light-gray);">
+                        <td colspan="4" style="padding: 0.75rem; text-align: right;"><strong>Total:</strong></td>
+                        <td style="padding: 0.75rem;"><strong>${formatCurrency(invoice.totalAmount || 0)}</strong></td>
                     </tr>
                 </tfoot>
             </table>
@@ -414,20 +413,20 @@ function showInvoiceDetail(invoice) {
 
     elements.modalContent.innerHTML = `
         <div class="invoice-detail">
-            <div class="detail-header">
-                <h2><i class="fas fa-file-invoice"></i> Invoice #${invoice.invoiceNo || 'N/A'}</h2>
-                <div class="detail-header-right">
-                    <span class="detail-date"><i class="fas fa-calendar"></i> ${formatDate(invoice.invoiceDate)}</span>
-                    <span class="status-badge ${invoice.pdfExported ? 'status-success' : 'status-error'}">
+            <div class="detail-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border);">
+                <h2 style="color: var(--dark);"><i class="fas fa-file-invoice" style="color: var(--primary);"></i> Invoice #${invoice.invoiceNo || 'N/A'}</h2>
+                <div class="detail-header-right" style="display: flex; gap: 1rem; align-items: center;">
+                    <span class="detail-date" style="color: var(--gray);"><i class="fas fa-calendar"></i> ${formatDate(invoice.invoiceDate)}</span>
+                    <span class="status-badge ${invoice.pdfExported ? 'status-success' : 'status-error'}" style="padding: 0.25rem 0.75rem; border-radius: 20px; background: ${invoice.pdfExported ? '#d1fae5' : '#fee2e2'}; color: ${invoice.pdfExported ? '#065f46' : '#991b1b'};">
                         <i class="fas ${invoice.pdfExported ? 'fa-check-circle' : 'fa-clock'}"></i>
                         ${invoice.pdfExported ? 'Exported' : 'Pending'}
                     </span>
                 </div>
             </div>
             
-            <div class="detail-section">
-                <div class="detail-column">
-                    <h4><i class="fas fa-building"></i> Company Details</h4>
+            <div class="detail-section" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                <div class="detail-column" style="background: var(--light-gray); padding: 1.5rem; border-radius: 8px;">
+                    <h4 style="color: var(--primary); margin-bottom: 1rem;"><i class="fas fa-building"></i> Company Details</h4>
                     <p><strong>${invoice.companyName || 'N/A'}</strong></p>
                     <p>${invoice.companyAddressLine1 || ''}</p>
                     <p>${invoice.companyAddressLine2 || ''}</p>
@@ -436,8 +435,8 @@ function showInvoiceDetail(invoice) {
                     <p><i class="fas fa-envelope"></i> ${invoice.companyEmail || ''}</p>
                 </div>
                 
-                <div class="detail-column">
-                    <h4><i class="fas fa-user"></i> Consignee Details</h4>
+                <div class="detail-column" style="background: var(--light-gray); padding: 1.5rem; border-radius: 8px;">
+                    <h4 style="color: var(--primary); margin-bottom: 1rem;"><i class="fas fa-user"></i> Consignee Details</h4>
                     <p><strong>${invoice.consigneeName || 'N/A'}</strong></p>
                     <p>${invoice.consigneeAddress1 || ''}</p>
                     <p>${invoice.consigneeAddress2 || ''}</p>
@@ -447,32 +446,32 @@ function showInvoiceDetail(invoice) {
                 </div>
             </div>
             
-            <div class="detail-items">
-                <h4><i class="fas fa-boxes"></i> Items</h4>
+            <div class="detail-items" style="margin-bottom: 2rem;">
+                <h4 style="color: var(--dark); margin-bottom: 1rem;"><i class="fas fa-boxes" style="color: var(--primary);"></i> Items</h4>
                 ${itemsHtml}
             </div>
             
-            <div class="detail-amount-words">
+            <div class="detail-amount-words" style="background: var(--light-gray); padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid var(--primary);">
                 <i class="fas fa-pen"></i> <strong>Amount in words:</strong> ${invoice.amountInWords || ''}
             </div>
             
-            <div class="detail-footer">
-                <div class="detail-bank">
-                    <h4><i class="fas fa-university"></i> Bank Details</h4>
+            <div class="detail-footer" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                <div class="detail-bank" style="padding: 1rem; background: var(--light-gray); border-radius: 8px;">
+                    <h4 style="color: var(--primary); margin-bottom: 0.75rem;"><i class="fas fa-university"></i> Bank Details</h4>
                     <p><strong>${invoice.bankName || ''}</strong> - ${invoice.bankBranch || ''}</p>
                     <p><i class="fas fa-code"></i> RTGS: ${invoice.bankRTGS || ''}</p>
                     <p><i class="fas fa-credit-card"></i> Account: ${invoice.bankAccountNo || ''}</p>
                 </div>
                 
-                <div class="detail-tax">
-                    <h4><i class="fas fa-percent"></i> Tax Details</h4>
+                <div class="detail-tax" style="padding: 1rem; background: var(--light-gray); border-radius: 8px;">
+                    <h4 style="color: var(--primary); margin-bottom: 0.75rem;"><i class="fas fa-percent"></i> Tax Details</h4>
                     <p>VAT TIN: ${invoice.vatTin || ''}</p>
                     <p>CST No: ${invoice.cstNo || ''}</p>
                     <p>Buyer TIN: ${invoice.buyerTin || ''}</p>
                 </div>
                 
-                <div class="detail-shipment">
-                    <h4><i class="fas fa-truck"></i> Shipment Details</h4>
+                <div class="detail-shipment" style="padding: 1rem; background: var(--light-gray); border-radius: 8px;">
+                    <h4 style="color: var(--primary); margin-bottom: 0.75rem;"><i class="fas fa-truck"></i> Shipment Details</h4>
                     <p><i class="fas fa-truck"></i> Transport: ${invoice.transportName || ''}</p>
                     <p><i class="fas fa-location-dot"></i> Destination: ${invoice.destination || ''}</p>
                     <p><i class="fas fa-road"></i> E-Way: ${invoice.ewayNumber || ''}</p>
@@ -481,12 +480,13 @@ function showInvoiceDetail(invoice) {
         </div>
     `;
 
-    // Store current invoice ID for export
+    // Store current invoice ID for export and print
     if (elements.exportBtn) {
         elements.exportBtn.dataset.invoiceId = invoice._id;
         elements.exportBtn.style.display = 'inline-flex';
     }
     if (elements.printBtn) {
+        elements.printBtn.dataset.invoiceId = invoice._id;
         elements.printBtn.style.display = 'inline-flex';
     }
     
@@ -542,53 +542,365 @@ async function exportInvoice(id) {
     }
 }
 
-// Print current invoice
-function printCurrentInvoice() {
-    if (!elements.modalContent) return;
+// Print current invoice using template from templates folder
+async function printCurrentInvoice() {
+    if (!elements.modalContent || !elements.printBtn || !elements.printBtn.dataset.invoiceId) {
+        showNotification('No invoice selected', 'warning');
+        return;
+    }
     
-    const content = elements.modalContent.innerHTML;
-    const printWindow = window.open('', '_blank');
+    const invoiceId = elements.printBtn.dataset.invoiceId;
     
-    printWindow.document.write(`
-        <!DOCTYPE html>
-        <html>
+    try {
+        showNotification('Preparing invoice for printing...', 'info');
+        
+        // Fetch the invoice data
+        const response = await fetch(`/api/invoices/${invoiceId}`);
+        const result = await response.json();
+        
+        if (!result.success) {
+            throw new Error(result.error);
+        }
+        
+        const invoice = result.data;
+        
+        // Fetch the template from templates folder
+        const templateResponse = await fetch('/templates/invoice.html');
+        if (!templateResponse.ok) {
+            throw new Error('Invoice template not found in templates folder');
+        }
+        
+        let templateHtml = await templateResponse.text();
+        
+        // Format helper functions
+        const formatCurrency = (amount) => {
+            return new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                minimumFractionDigits: 2
+            }).format(amount || 0);
+        };
+        
+        const formatDate = (dateString) => {
+            if (!dateString) return '';
+            return new Date(dateString).toLocaleDateString('en-IN', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+        };
+
+        // Generate items HTML
+        const itemsRows = invoice.items.map(item => `
+            <tr>
+                <td class="col-desc">${item.description || ''}</td>
+                <td class="col-qty">${item.quantity || 0}</td>
+                <td class="col-rate">${item.rate || 0}</td>
+                <td class="col-unit">${item.unit || 'kg'}</td>
+                <td class="col-amt">${formatCurrency(item.amount || 0)}</td>
+            </tr>
+        `).join('');
+
+        // Replace all placeholders with invoice data
+        let html = templateHtml
+            .replace(/{{companyName}}/g, invoice.companyName || '')
+            .replace(/{{companyAddressLine1}}/g, invoice.companyAddressLine1 || '')
+            .replace(/{{companyAddressLine2}}/g, invoice.companyAddressLine2 || '')
+            .replace(/{{companyAddressLine3}}/g, invoice.companyAddressLine3 || '')
+            .replace(/{{companyContact}}/g, invoice.companyContact || '')
+            .replace(/{{companyEmail}}/g, invoice.companyEmail || '')
+            .replace(/{{consigneeName}}/g, invoice.consigneeName || '')
+            .replace(/{{consigneeAddress1}}/g, invoice.consigneeAddress1 || '')
+            .replace(/{{consigneeAddress2}}/g, invoice.consigneeAddress2 || '')
+            .replace(/{{consigneeAddress3}}/g, invoice.consigneeAddress3 || '')
+            .replace(/{{consigneeGST}}/g, invoice.consigneeGST || '')
+            .replace(/{{consigneeState}}/g, invoice.consigneeState || '')
+            .replace(/{{invoiceNo}}/g, invoice.invoiceNo || '')
+            .replace(/{{invoiceDate}}/g, formatDate(invoice.invoiceDate))
+            .replace(/{{deliveryNote}}/g, invoice.deliveryNote || '')
+            .replace(/{{paymentMode}}/g, invoice.paymentMode || '')
+            .replace(/{{supplierRef}}/g, invoice.supplierRef || '')
+            .replace(/{{otherReference}}/g, invoice.otherReference || '')
+            .replace(/{{buyerOrderNo}}/g, invoice.buyerOrderNo || '')
+            .replace(/{{buyerOrderDate}}/g, formatDate(invoice.buyerOrderDate))
+            .replace(/{{dispatchDocNo}}/g, invoice.dispatchDocNo || '')
+            .replace(/{{dispatchDate}}/g, formatDate(invoice.dispatchDate))
+            .replace(/{{transportName}}/g, invoice.transportName || '')
+            .replace(/{{destination}}/g, invoice.destination || '')
+            .replace(/{{ewayNumber}}/g, invoice.ewayNumber || '')
+            .replace(/{{itemsRows}}/g, itemsRows)
+            .replace(/{{totalQuantity}}/g, invoice.totalQuantity || 0)
+            .replace(/{{totalAmount}}/g, formatCurrency(invoice.totalAmount || 0))
+            .replace(/{{amountInWords}}/g, invoice.amountInWords || '')
+            .replace(/{{vatTin}}/g, invoice.vatTin || '')
+            .replace(/{{cstNo}}/g, invoice.cstNo || '')
+            .replace(/{{buyerTin}}/g, invoice.buyerTin || '')
+            .replace(/{{bankName}}/g, invoice.bankName || '')
+            .replace(/{{bankBranch}}/g, invoice.bankBranch || '')
+            .replace(/{{bankRTGS}}/g, invoice.bankRTGS || '')
+            .replace(/{{bankAccountNo}}/g, invoice.bankAccountNo || '');
+
+        // Open print window with the template
+        const printWindow = window.open('', '_blank');
+        printWindow.document.write(html);
+        printWindow.document.close();
+        
+        // Wait for styles to load then print
+        setTimeout(() => {
+            printWindow.print();
+            // Optional: close after printing
+            // printWindow.onafterprint = () => printWindow.close();
+        }, 500);
+        
+        showNotification('Print preview opened', 'success');
+        
+        // Close the modal
+        closeModal();
+        
+    } catch (error) {
+        console.error('Print error:', error);
+        showNotification('Error printing: ' + error.message, 'error');
+        
+        // Fallback to simple print if template fails
+        fallbackPrint(invoiceId);
+    }
+}
+
+// Fallback print function if template fails
+async function fallbackPrint(invoiceId) {
+    try {
+        const response = await fetch(`/api/invoices/${invoiceId}`);
+        const result = await response.json();
+        
+        if (!result.success) {
+            throw new Error(result.error);
+        }
+        
+        const invoice = result.data;
+        
+        // Format helper functions
+        const formatCurrency = (amount) => {
+            return new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                minimumFractionDigits: 2
+            }).format(amount || 0);
+        };
+        
+        const formatDate = (dateString) => {
+            if (!dateString) return 'N/A';
+            return new Date(dateString).toLocaleDateString('en-IN', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+        };
+
+        // Generate items HTML for fallback
+        const itemsHtml = invoice.items.map(item => `
+            <tr>
+                <td>${item.description || ''}</td>
+                <td class="text-right">${item.quantity || 0}</td>
+                <td class="text-right">${formatCurrency(item.rate || 0)}</td>
+                <td>${item.unit || ''}</td>
+                <td class="text-right">${formatCurrency(item.amount || 0)}</td>
+            </tr>
+        `).join('');
+
+        // Create a simple print layout
+        const printWindow = window.open('', '_blank');
+        printWindow.document.write(`
+            <!DOCTYPE html>
+            <html>
             <head>
-                <title>Print Invoice</title>
-                <link rel="stylesheet" href="/style.css">
-                <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+                <title>Invoice ${invoice.invoiceNo}</title>
                 <style>
+                    * {
+                        margin: 0;
+                        padding: 0;
+                        box-sizing: border-box;
+                    }
                     body {
-                        font-family: 'Inter', sans-serif;
+                        font-family: Arial, sans-serif;
                         padding: 2rem;
                         background: white;
-                        color: #1e293b;
+                        color: #333;
                     }
-                    .invoice-detail {
+                    .invoice {
                         max-width: 800px;
                         margin: 0 auto;
                     }
-                    .status-badge, .btn, .modal-footer {
-                        display: none !important;
+                    .header {
+                        text-align: center;
+                        margin-bottom: 2rem;
+                        padding-bottom: 1rem;
+                        border-bottom: 2px solid #333;
+                    }
+                    .header h1 {
+                        font-size: 2rem;
+                        margin-bottom: 0.5rem;
+                    }
+                    .details-grid {
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                        gap: 2rem;
+                        margin-bottom: 2rem;
+                    }
+                    .detail-box {
+                        padding: 1rem;
+                        background: #f9f9f9;
+                        border: 1px solid #ddd;
+                        border-radius: 4px;
+                    }
+                    .detail-box h3 {
+                        margin-bottom: 0.5rem;
+                        color: #444;
+                    }
+                    table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin-bottom: 1rem;
+                    }
+                    th, td {
+                        padding: 0.75rem;
+                        border: 1px solid #ddd;
+                        text-align: left;
+                    }
+                    th {
+                        background: #f5f5f5;
+                        font-weight: 600;
+                    }
+                    .text-right {
+                        text-align: right;
+                    }
+                    .total-row {
+                        font-weight: bold;
+                        background: #f5f5f5;
+                    }
+                    .amount-words {
+                        margin: 1rem 0;
+                        padding: 1rem;
+                        background: #f9f9f9;
+                        border-left: 4px solid #4361ee;
+                        font-style: italic;
+                    }
+                    .footer-grid {
+                        display: grid;
+                        grid-template-columns: repeat(3, 1fr);
+                        gap: 1rem;
+                        margin-top: 2rem;
+                        padding-top: 1rem;
+                        border-top: 2px solid #ddd;
+                    }
+                    .footer-box {
+                        font-size: 0.9rem;
+                    }
+                    .footer-box h4 {
+                        margin-bottom: 0.5rem;
+                        color: #666;
                     }
                     @media print {
-                        body {
-                            padding: 0;
-                        }
+                        body { padding: 0; }
+                        .detail-box { border: none; }
                     }
                 </style>
             </head>
             <body>
-                ${content}
+                <div class="invoice">
+                    <div class="header">
+                        <h1>INVOICE</h1>
+                        <h2>#${invoice.invoiceNo || 'N/A'}</h2>
+                        <p>Date: ${formatDate(invoice.invoiceDate)}</p>
+                    </div>
+                    
+                    <div class="details-grid">
+                        <div class="detail-box">
+                            <h3>Company Details</h3>
+                            <p><strong>${invoice.companyName || 'N/A'}</strong></p>
+                            <p>${invoice.companyAddressLine1 || ''}</p>
+                            <p>${invoice.companyAddressLine2 || ''}</p>
+                            <p>${invoice.companyAddressLine3 || ''}</p>
+                            <p>Phone: ${invoice.companyContact || 'N/A'}</p>
+                            <p>Email: ${invoice.companyEmail || 'N/A'}</p>
+                        </div>
+                        
+                        <div class="detail-box">
+                            <h3>Consignee Details</h3>
+                            <p><strong>${invoice.consigneeName || 'N/A'}</strong></p>
+                            <p>${invoice.consigneeAddress1 || ''}</p>
+                            <p>${invoice.consigneeAddress2 || ''}</p>
+                            <p>${invoice.consigneeAddress3 || ''}</p>
+                            <p>GST: ${invoice.consigneeGST || 'N/A'}</p>
+                            <p>State: ${invoice.consigneeState || 'N/A'}</p>
+                        </div>
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Qty</th>
+                                <th>Rate</th>
+                                <th>Unit</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${itemsHtml}
+                        </tbody>
+                        <tfoot>
+                            <tr class="total-row">
+                                <td colspan="4" class="text-right">Total:</td>
+                                <td class="text-right">${formatCurrency(invoice.totalAmount || 0)}</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    
+                    <div class="amount-words">
+                        <strong>Amount in words:</strong> ${invoice.amountInWords || ''}
+                    </div>
+                    
+                    <div class="footer-grid">
+                        <div class="footer-box">
+                            <h4>Bank Details</h4>
+                            <p>${invoice.bankName || ''} - ${invoice.bankBranch || ''}</p>
+                            <p>RTGS: ${invoice.bankRTGS || ''}</p>
+                            <p>A/c: ${invoice.bankAccountNo || ''}</p>
+                        </div>
+                        
+                        <div class="footer-box">
+                            <h4>Tax Details</h4>
+                            <p>VAT TIN: ${invoice.vatTin || ''}</p>
+                            <p>CST No: ${invoice.cstNo || ''}</p>
+                            <p>Buyer TIN: ${invoice.buyerTin || ''}</p>
+                        </div>
+                        
+                        <div class="footer-box">
+                            <h4>Shipment Details</h4>
+                            <p>Transport: ${invoice.transportName || ''}</p>
+                            <p>Destination: ${invoice.destination || ''}</p>
+                            <p>E-Way: ${invoice.ewayNumber || ''}</p>
+                        </div>
+                    </div>
+                </div>
                 <script>
                     window.onload = function() { 
-                        window.print(); 
-                        setTimeout(() => window.close(), 500);
+                        setTimeout(() => {
+                            window.print();
+                            setTimeout(() => window.close(), 500);
+                        }, 250);
                     }
                 <\/script>
             </body>
-        </html>
-    `);
-    printWindow.document.close();
+            </html>
+        `);
+        printWindow.document.close();
+        
+        showNotification('Print preview opened (fallback mode)', 'info');
+        
+    } catch (error) {
+        showNotification('Error in fallback print: ' + error.message, 'error');
+    }
 }
 
 // Helper function: Format date
@@ -686,171 +998,6 @@ function showNotification(message, type = 'success') {
     }, 3000);
 }
 
-// Add CSS animations dynamically
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes slideInRight {
-        from {
-            opacity: 0;
-            transform: translateX(30px);
-        }
-        to {
-            opacity: 1;
-            transform: translateX(0);
-        }
-    }
-    
-    @keyframes slideInLeft {
-        from {
-            opacity: 0;
-            transform: translateX(-30px);
-        }
-        to {
-            opacity: 1;
-            transform: translateX(0);
-        }
-    }
-    
-    @keyframes fadeOut {
-        from {
-            opacity: 1;
-            transform: scale(1);
-        }
-        to {
-            opacity: 0;
-            transform: scale(0.95);
-        }
-    }
-    
-    @keyframes slideIn {
-        from {
-            opacity: 0;
-            transform: translateX(-10px);
-        }
-        to {
-            opacity: 1;
-            transform: translateX(0);
-        }
-    }
-    
-    .error-message {
-        grid-column: 1 / -1;
-        text-align: center;
-        padding: 3rem;
-        background: rgba(248, 113, 113, 0.1);
-        border-radius: 20px;
-        color: #f87171;
-    }
-    
-    .error-message p {
-        margin: 1rem 0;
-    }
-    
-    .modal-month-header {
-        margin-bottom: 2rem;
-    }
-    
-    .modal-month-header h2 {
-        color: white;
-        margin-bottom: 1rem;
-    }
-    
-    .modal-month-stats {
-        display: flex;
-        gap: 2rem;
-        background: rgba(255, 255, 255, 0.1);
-        padding: 1rem;
-        border-radius: 12px;
-    }
-    
-    .stat-item {
-        flex: 1;
-    }
-    
-    .stat-label {
-        display: block;
-        font-size: 0.85rem;
-        opacity: 0.7;
-        margin-bottom: 0.25rem;
-    }
-    
-    .stat-value {
-        font-size: 1.2rem;
-        font-weight: 600;
-        color: var(--secondary);
-    }
-    
-    .month-card-footer {
-        padding: 0.75rem 1rem;
-        background: rgba(255, 255, 255, 0.05);
-        text-align: center;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        border-top: 1px solid var(--glass-border);
-    }
-    
-    .month-card-footer:hover {
-        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-    }
-    
-    .month-card-footer span {
-        color: white;
-        font-size: 0.9rem;
-    }
-    
-    .month-card-footer i {
-        margin-left: 0.5rem;
-        transition: transform 0.3s ease;
-    }
-    
-    .month-card-footer:hover i {
-        transform: translateX(5px);
-    }
-    
-    .invoice-count-badge {
-        background: rgba(255, 255, 255, 0.1);
-        padding: 0.25rem 0.75rem;
-        border-radius: 20px;
-        font-size: 0.85rem;
-        color: white;
-    }
-    
-    .invoice-count-badge.active {
-        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-    }
-    
-    .month-title {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-    }
-    
-    .month-title i {
-        color: var(--secondary);
-    }
-    
-    .month-title h3 {
-        font-size: 1.1rem;
-        color: white;
-    }
-    
-    .preview-status {
-        margin-left: 0.5rem;
-    }
-    
-    .preview-status.exported {
-        color: var(--success);
-    }
-    
-    .preview-status.pending {
-        color: var(--warning);
-    }
-    
-    .detail-header-right {
-        display: flex;
-        gap: 1rem;
-        align-items: center;
-    }
-`;
-
-document.head.appendChild(style);
+// Make functions globally available
+window.viewInvoice = viewInvoice;
+window.showMonthInvoices = showMonthInvoices;

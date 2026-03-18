@@ -16,7 +16,7 @@
   </head>
   <body>
     <div class="dashboard-container">
-      <!-- Modern Sidebar -->
+      <!-- Modern Sidebar - Fixed Position -->
       <div class="sidebar">
         <div class="sidebar-header">
           <h2><i class="fas fa-file-invoice"></i> Invoice Manager</h2>
@@ -134,11 +134,15 @@
         <div class="company-search-section">
           <h2><i class="fas fa-building"></i> Search Company Invoices</h2>
           <div class="company-search-box">
-            <input
-              type="text"
-              id="companySearch"
-              placeholder="Enter company name to see timeline..."
-            />
+            <div class="autocomplete-container" style="flex: 1;">
+              <input
+                type="text"
+                id="companySearch"
+                placeholder="Enter company name to see timeline..."
+                autocomplete="off"
+              />
+              <div id="companySearchSuggestions" class="suggestions-box"></div>
+            </div>
             <button class="btn btn-primary" id="searchCompanyBtn">
               <i class="fas fa-search"></i> View Timeline
             </button>
@@ -174,6 +178,9 @@
         </div>
       </div>
     </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
 
     <script src="/dashboard.js"></script>
   </body>

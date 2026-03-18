@@ -13,74 +13,202 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      /* Additional styles for list view */
+      .list-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+      
+      .table-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      
+      .table-header h3 {
+        color: var(--dark);
+        font-size: 1.3rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      
+      .table-header h3 i {
+        color: var(--primary);
+      }
+      
+      .table-search {
+        position: relative;
+        min-width: 300px;
+      }
+      
+      .table-search input {
+        width: 100%;
+        padding: 0.75rem 1rem 0.75rem 2.5rem;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+      }
+      
+      .table-search input:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+      }
+      
+      .search-icon-small {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gray);
+      }
+      
+      .btn-group {
+        display: flex;
+        gap: 0.5rem;
+      }
+      
+      .no-results-row td {
+        padding: 3rem;
+        text-align: center;
+        color: var(--gray);
+      }
+      
+      .no-results-row i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        color: var(--border);
+      }
+    </style>
   </head>
   <body>
-    <div class="container">
-      <div class="header">
-        <h1><i class="fas fa-list"></i> All Invoices</h1>
-        <div class="nav-links">
-          <a href="/dashboard.html" class="btn">
-            <i class="fas fa-chart-line"></i> Dashboard
+    <div class="dashboard-container">
+      <!-- Modern Sidebar - Fixed Position -->
+      <div class="sidebar">
+        <div class="sidebar-header">
+          <h2><i class="fas fa-file-invoice"></i> Invoice Manager</h2>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="/dashboard.html" class="nav-item">
+            <i class="fas fa-chart-line"></i>
+            <span>Dashboard</span>
           </a>
-          <a href="/" class="btn">
-            <i class="fas fa-plus-circle"></i> New Invoice
+          <a href="/" class="nav-item">
+            <i class="fas fa-plus-circle"></i>
+            <span>New Invoice</span>
           </a>
-          <a href="/list.html" class="btn btn-primary">
-            <i class="fas fa-list"></i> List View
+          <a href="/list.html" class="nav-item active">
+            <i class="fas fa-file-invoice"></i>
+            <span>All Invoices</span>
           </a>
+          <a href="/monthly-view.html" class="nav-item">
+            <i class="fas fa-calendar-alt"></i>
+            <span>Monthly View</span>
+          </a>
+          <a href="/search.html" class="nav-item">
+            <i class="fas fa-search"></i>
+            <span>Advanced Search</span>
+          </a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="stats-summary">
+            <div class="stat-item">
+              <span class="stat-label">Total Invoices</span>
+              <span class="stat-value" id="totalInvoices">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Total Amount</span>
+              <span class="stat-value" id="totalAmount">₹0</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="notification" id="notification"></div>
-
-      <div class="card">
-        <div class="table-header">
-          <h3><i class="fas fa-file-invoice"></i> Invoice List</h3>
-          <div class="table-search">
-            <input
-              type="text"
-              id="tableSearch"
-              placeholder="Search invoices..."
-              class="form-control"
-            />
-            <i class="fas fa-search search-icon-small"></i>
+      <!-- Main Content -->
+      <div class="main-content">
+        <div class="header" style="margin-bottom: 2rem;">
+          <h1><i class="fas fa-list"></i> All Invoices</h1>
+          <div class="nav-links">
+            <a href="/dashboard.html" class="btn">
+              <i class="fas fa-chart-line"></i> Dashboard
+            </a>
+            <a href="/" class="btn">
+              <i class="fas fa-plus-circle"></i> New Invoice
+            </a>
+            <a href="/monthly-view.html" class="btn">
+              <i class="fas fa-calendar-alt"></i> Monthly View
+            </a>
           </div>
         </div>
-        <div class="items-table-container">
-          <table class="invoices-table">
-            <thead>
-              <tr>
-                <th>Invoice Number</th>
-                <th>Consignee Name</th>
-                <th>Date</th>
-                <th>Total Amount</th>
-                <th>Exported</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="invoicesBody">
-              <tr>
-                <td colspan="6" style="text-align: center">
-                  <i class="fas fa-spinner fa-spin"></i> Loading...
-                </td>
-              </tr>
-            </tbody>
-          </table>
+
+        <div class="card">
+          <div class="table-header">
+            <h3><i class="fas fa-file-invoice"></i> Invoice List</h3>
+            <div class="table-search">
+              <input
+                type="text"
+                id="tableSearch"
+                placeholder="Search invoices..."
+                class="form-control"
+              />
+              <i class="fas fa-search search-icon-small"></i>
+            </div>
+          </div>
+          <div class="items-table-container">
+            <table class="invoices-table">
+              <thead>
+                <tr>
+                  <th>Invoice Number</th>
+                  <th>Company</th>
+                  <th>Consignee</th>
+                  <th>Date</th>
+                  <th>Total Amount</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="invoicesBody">
+                <tr>
+                  <td colspan="7" style="text-align: center; padding: 3rem;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary);"></i>
+                    <p style="margin-top: 1rem; color: var(--gray);">Loading invoices...</p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
 
     <script>
       const notification = document.getElementById("notification");
       const invoicesBody = document.getElementById("invoicesBody");
       const tableSearch = document.getElementById("tableSearch");
+      const totalInvoices = document.getElementById("totalInvoices");
+      const totalAmount = document.getElementById("totalAmount");
 
       function showNotification(message, type = "success") {
-        notification.textContent = message;
+        notification.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i> ${message}`;
         notification.className = `notification ${type}`;
         notification.style.display = "block";
+        notification.style.animation = "slideIn 0.3s ease";
+        
         setTimeout(() => {
-          notification.style.display = "none";
+          notification.style.animation = "fadeOut 0.3s ease";
+          setTimeout(() => {
+            notification.style.display = "none";
+          }, 280);
         }, 3000);
       }
 
@@ -160,6 +288,8 @@
           a.click();
           document.body.removeChild(a);
           window.URL.revokeObjectURL(url);
+          
+          showNotification("Invoice downloaded successfully");
         } catch (error) {
           showNotification(error.message, "error");
         }
@@ -167,18 +297,16 @@
 
       function filterInvoices(searchTerm) {
         const rows = document.querySelectorAll(
-          "#invoicesBody tr:not(.no-results)",
+          "#invoicesBody tr:not(.no-results-row)",
         );
         let visibleCount = 0;
 
         rows.forEach((row) => {
           if (row.cells && row.cells.length > 1) {
-            const text =
-              row.cells[0].textContent + " " + row.cells[1].textContent;
-            if (text.toLowerCase().includes(searchTerm.toLowerCase())) {
+            const text = (row.cells[0]?.textContent + " " + row.cells[1]?.textContent + " " + row.cells[2]?.textContent).toLowerCase();
+            if (text.includes(searchTerm.toLowerCase())) {
               row.style.display = "";
               visibleCount++;
-              // Add animation
               row.style.animation = "fadeIn 0.3s ease";
             } else {
               row.style.display = "none";
@@ -192,8 +320,13 @@
           if (!existingNoResults) {
             const noResultsRow = document.createElement("tr");
             noResultsRow.className = "no-results-row";
-            noResultsRow.innerHTML =
-              '<td colspan="6" style="text-align: center; padding: 2rem;"><i class="fas fa-search"></i> No matching invoices found</td>';
+            noResultsRow.innerHTML = `
+              <td colspan="7">
+                <i class="fas fa-search"></i>
+                <h3 style="margin: 1rem 0; color: var(--dark);">No matching invoices found</h3>
+                <p style="color: var(--gray);">Try adjusting your search term</p>
+              </td>
+            `;
             invoicesBody.appendChild(noResultsRow);
           }
         } else if (existingNoResults) {
@@ -222,48 +355,83 @@
           }
 
           if (result.data.length === 0) {
-            invoicesBody.innerHTML =
-              '<tr><td colspan="6" style="text-align: center; padding: 3rem;"><i class="fas fa-inbox"></i> No invoices found</td></tr>';
+            invoicesBody.innerHTML = `
+              <tr class="no-results-row">
+                <td colspan="7">
+                  <i class="fas fa-inbox"></i>
+                  <h3 style="margin: 1rem 0; color: var(--dark);">No invoices found</h3>
+                  <p style="color: var(--gray); margin-bottom: 1.5rem;">Create your first invoice to get started</p>
+                  <a href="/" class="btn btn-primary">
+                    <i class="fas fa-plus-circle"></i> Create Invoice
+                  </a>
+                </td>
+              </tr>
+            `;
+            updateSidebarStats(0, 0);
             return;
           }
 
+          // Calculate totals
+          const totalAmt = result.data.reduce((sum, inv) => sum + (inv.totalAmount || 0), 0);
+          updateSidebarStats(result.data.length, totalAmt);
+
           invoicesBody.innerHTML = result.data
             .map(
-              (invoice) => `
-                    <tr style="animation: fadeInUp 0.5s ease-out">
-                        <td><strong>${invoice.invoiceNo || "N/A"}</strong></td>
-                        <td>${invoice.consigneeName || "N/A"}</td>
-                        <td>${formatDate(invoice.invoiceDate)}</td>
-                        <td><strong>${formatCurrency(invoice.totalAmount || 0)}</strong></td>
-                        <td>
-                            <span class="status-badge ${invoice.pdfExported ? "status-success" : "status-error"}">
-                                ${invoice.pdfExported ? '<i class="fas fa-check-circle"></i> Exported' : '<i class="fas fa-clock"></i> Pending'}
-                            </span>
-                        </td>
-                        <td>
-                            <button class="btn btn-small btn-primary" onclick="exportInvoice('${invoice._id}')" title="Export PDF">
-                                <i class="fas fa-file-pdf"></i> Export
-                            </button>
-                            ${
-                              invoice.pdfExported
-                                ? `
-                                <button class="btn btn-small" onclick="downloadInvoice('${invoice._id}')" title="Download PDF">
-                                    <i class="fas fa-download"></i> Download
-                                </button>
-                            `
-                                : ""
-                            }
-                            <button class="btn btn-small" onclick="viewInvoice('${invoice._id}')" title="Quick View">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                        </td>
-                    </tr>
-                `,
+              (invoice, index) => `
+                <tr style="animation: fadeInUp 0.5s ease-out ${index * 0.05}s forwards; opacity: 0;">
+                  <td><strong>${invoice.invoiceNo || "N/A"}</strong></td>
+                  <td>${invoice.companyName || "N/A"}</td>
+                  <td>${invoice.consigneeName || "N/A"}</td>
+                  <td>${formatDate(invoice.invoiceDate)}</td>
+                  <td><strong>${formatCurrency(invoice.totalAmount || 0)}</strong></td>
+                  <td>
+                    <span class="status-badge ${invoice.pdfExported ? "status-success" : "status-error"}">
+                      <i class="fas ${invoice.pdfExported ? "fa-check-circle" : "fa-clock"}"></i>
+                      ${invoice.pdfExported ? "Exported" : "Pending"}
+                    </span>
+                  </td>
+                  <td>
+                    <div class="btn-group">
+                      <button class="btn btn-small btn-primary" onclick="exportInvoice('${invoice._id}')" title="Export PDF">
+                        <i class="fas fa-file-pdf"></i>
+                      </button>
+                      ${
+                        invoice.pdfExported
+                          ? `
+                          <button class="btn btn-small" onclick="downloadInvoice('${invoice._id}')" title="Download PDF">
+                              <i class="fas fa-download"></i>
+                          </button>
+                        `
+                          : ""
+                      }
+                      <button class="btn btn-small" onclick="viewInvoice('${invoice._id}')" title="Quick View">
+                        <i class="fas fa-eye"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              `,
             )
             .join("");
         } catch (error) {
-          invoicesBody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #f87171; padding: 3rem;"><i class="fas fa-exclamation-circle"></i> Error: ${error.message}</td></tr>`;
+          invoicesBody.innerHTML = `
+            <tr class="no-results-row">
+              <td colspan="7">
+                <i class="fas fa-exclamation-circle" style="color: var(--error);"></i>
+                <h3 style="margin: 1rem 0; color: var(--dark);">Error Loading Invoices</h3>
+                <p style="color: var(--gray); margin-bottom: 1.5rem;">${error.message}</p>
+                <button class="btn btn-primary" onclick="location.reload()">
+                  <i class="fas fa-sync-alt"></i> Try Again
+                </button>
+              </td>
+            </tr>
+          `;
         }
+      }
+
+      function updateSidebarStats(count, amount) {
+        if (totalInvoices) totalInvoices.textContent = count;
+        if (totalAmount) totalAmount.textContent = formatCurrency(amount);
       }
 
       // Quick view function

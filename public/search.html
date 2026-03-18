@@ -7,538 +7,196 @@
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        /* White background with subtle glassmorphism */
-        body {
-            background: #f8fafc;
-            font-family: 'Inter', sans-serif;
-        }
-
-        .search-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-
-        /* Subtle glassmorphism cards */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 24px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-        }
-
-        .glass-card:hover {
-            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.08);
-        }
-
-        /* Header */
-        .search-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-            padding: 1.5rem 2rem;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
-            animation: slideDown 0.5s ease-out;
-        }
-
-        .search-header h1 {
-            color: #1e293b;
-            font-size: 1.8rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .search-header h1 i {
-            color: #4361ee;
-            background: linear-gradient(135deg, #4361ee 0%, #3f37c9 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        /* Button styles */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.75rem 1.5rem;
-            border: none;
-            border-radius: 12px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            background: rgba(255, 255, 255, 0.9);
-            color: #1e293b;
-            border: 1px solid rgba(0, 0, 0, 0.05);
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
-            background: white;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #4361ee 0%, #3f37c9 100%);
-            color: white;
-            border: none;
-        }
-
-        .btn-primary:hover {
-            background: linear-gradient(135deg, #3f37c9 0%, #4361ee 100%);
-            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.2);
-        }
-
-        /* Search section */
-        .search-section {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 24px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
-            animation: fadeInUp 0.5s ease-out;
-        }
-
-        .search-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .search-field {
-            position: relative;
-        }
-
-        .search-field label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: #475569;
-            font-weight: 500;
-            font-size: 0.9rem;
-        }
-
-        .search-field input,
-        .search-field select {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            background: white;
-        }
-
-        .search-field input:focus,
-        .search-field select:focus {
-            outline: none;
-            border-color: #4361ee;
-            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
-        }
-
-        .search-field i {
-            position: absolute;
-            right: 1rem;
-            top: 2.5rem;
-            color: #94a3b8;
-        }
-
-        .date-range {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            gap: 0.5rem;
-            align-items: center;
-        }
-
-        .date-range span {
-            color: #64748b;
-            font-weight: 500;
-        }
-
-        .search-actions {
-            display: flex;
-            gap: 1rem;
-            justify-content: flex-end;
-            margin-top: 1rem;
-        }
-
-        /* Results section */
-        .results-section {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 24px;
-            padding: 2rem;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
-            animation: fadeInUp 0.6s ease-out;
-        }
-
-        .results-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .results-header h2 {
-            color: #1e293b;
-            font-size: 1.3rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .results-header h2 i {
-            color: #4361ee;
-        }
-
-        .results-stats {
-            display: flex;
-            gap: 2rem;
-            color: #64748b;
-        }
-
-        .result-count {
-            font-weight: 600;
-            color: #4361ee;
-        }
-
-        .result-amount {
-            font-weight: 600;
-            color: #059669;
-        }
-
-        /* Results table */
-        .results-table-container {
-            overflow-x: auto;
-            border-radius: 16px;
-        }
-
-        .results-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .results-table th {
-            background: #f8fafc;
-            padding: 1rem;
-            font-weight: 600;
-            color: #475569;
-            text-align: left;
-            border-bottom: 2px solid #e2e8f0;
-        }
-
-        .results-table td {
-            padding: 1rem;
-            border-bottom: 1px solid #f1f5f9;
-            color: #334155;
-        }
-
-        .results-table tbody tr {
-            cursor: pointer;
-            transition: all 0.3s ease;
-            animation: fadeInLeft 0.3s ease-out forwards;
-            opacity: 0;
-        }
-
-        .results-table tbody tr:hover {
-            background: #f8fafc;
-            transform: translateX(5px);
-        }
-
-        .status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
-        }
-
-        .status-success {
-            background: rgba(74, 222, 128, 0.1);
-            color: #059669;
-        }
-
-        .status-error {
-            background: rgba(248, 113, 113, 0.1);
-            color: #b45309;
-        }
-
-        /* Empty state */
-        .empty-state {
-            text-align: center;
-            padding: 4rem 2rem;
-            color: #94a3b8;
-        }
-
-        .empty-state i {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            opacity: 0.5;
-        }
-
-        .empty-state h3 {
-            color: #475569;
-            margin-bottom: 0.5rem;
-        }
-
-        /* Loading state */
-        .loading-state {
-            text-align: center;
-            padding: 3rem;
-        }
-
-        .spinner {
-            width: 40px;
-            height: 40px;
-            border: 3px solid #f1f5f9;
-            border-top: 3px solid #4361ee;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 1rem;
-        }
-
-        /* Animations */
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .search-container {
-                padding: 1rem;
-            }
-
-            .search-header {
-                flex-direction: column;
-                gap: 1rem;
-                text-align: center;
-            }
-
-            .nav-links {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            .date-range {
-                grid-template-columns: 1fr;
-            }
-
-            .date-range span {
-                text-align: center;
-            }
-
-            .results-header {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .results-stats {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-        }
-    </style>
 </head>
 <body>
-    <div class="search-container">
-        <!-- Header -->
-        <div class="search-header">
-            <h1>
-                <i class="fas fa-search"></i>
-                Advanced Invoice Search
-            </h1>
-            <div class="nav-links">
-                <a href="/dashboard.html" class="btn">
-                    <i class="fas fa-chart-line"></i> Dashboard
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-file-invoice"></i> Invoice Manager</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/dashboard.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
                 </a>
-                <a href="/" class="btn">
-                    <i class="fas fa-plus-circle"></i> New Invoice
+                <a href="/" class="nav-item">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>New Invoice</span>
                 </a>
-                <a href="/list.html" class="btn">
-                    <i class="fas fa-list"></i> List View
-                </a>
-                <a href="/monthly-view.html" class="btn">
-                    <i class="fas fa-calendar-alt"></i> Monthly View
-                </a>
-            </div>
-        </div>
-
-        <!-- Search Section -->
-        <div class="search-section">
-            <div class="search-grid">
-                <!-- Basic Search -->
-                <div class="search-field">
-                    <label><i class="fas fa-search"></i> Search Term</label>
-                    <input type="text" id="searchTerm" placeholder="Invoice number, company, consignee...">
-                </div>
-
-                <!-- Company Name -->
-                <div class="search-field">
-                    <label><i class="fas fa-building"></i> Company Name</label>
-                    <input type="text" id="companyName" placeholder="Filter by company">
-                </div>
-
-                <!-- Consignee Name -->
-                <div class="search-field">
-                    <label><i class="fas fa-user"></i> Consignee Name</label>
-                    <input type="text" id="consigneeName" placeholder="Filter by consignee">
-                </div>
-
-                <!-- Invoice Number -->
-                <div class="search-field">
-                    <label><i class="fas fa-hashtag"></i> Invoice Number</label>
-                    <input type="text" id="invoiceNumber" placeholder="Specific invoice number">
-                </div>
-
-                <!-- GST Number -->
-                <div class="search-field">
-                    <label><i class="fas fa-id-card"></i> GST Number</label>
-                    <input type="text" id="gstNumber" placeholder="GSTIN">
-                </div>
-
-                <!-- Status Filter -->
-                <div class="search-field">
-                    <label><i class="fas fa-flag"></i> Export Status</label>
-                    <select id="exportStatus">
-                        <option value="">All Status</option>
-                        <option value="exported">Exported</option>
-                        <option value="pending">Pending</option>
-                    </select>
-                </div>
-            </div>
-
-            <!-- Date Range -->
-            <div style="margin-bottom: 2rem;">
-                <label style="display: block; margin-bottom: 0.5rem; color: #475569; font-weight: 500;">
-                    <i class="fas fa-calendar"></i> Date Range
-                </label>
-                <div class="date-range">
-                    <input type="date" id="startDate" class="btn" placeholder="Start Date">
-                    <span>to</span>
-                    <input type="date" id="endDate" class="btn" placeholder="End Date">
-                </div>
-            </div>
-
-            <!-- Amount Range -->
-            <div style="margin-bottom: 2rem;">
-                <label style="display: block; margin-bottom: 0.5rem; color: #475569; font-weight: 500;">
-                    <i class="fas fa-rupee-sign"></i> Amount Range
-                </label>
-                <div class="date-range">
-                    <input type="number" id="minAmount" class="btn" placeholder="Min Amount" min="0" step="0.01">
-                    <span>to</span>
-                    <input type="number" id="maxAmount" class="btn" placeholder="Max Amount" min="0" step="0.01">
-                </div>
-            </div>
-
-            <!-- Search Actions -->
-            <div class="search-actions">
-                <button class="btn" id="clearBtn">
-                    <i class="fas fa-times"></i> Clear Filters
-                </button>
-                <button class="btn btn-primary" id="searchBtn">
-                    <i class="fas fa-search"></i> Search Invoices
-                </button>
-            </div>
-        </div>
-
-        <!-- Results Section -->
-        <div class="results-section">
-            <div class="results-header">
-                <h2>
+                <a href="/list.html" class="nav-item">
                     <i class="fas fa-file-invoice"></i>
-                    Search Results
-                </h2>
-                <div class="results-stats" id="resultsStats">
-                    <span>Total: <span class="result-count" id="resultCount">0</span></span>
-                    <span>Amount: <span class="result-amount" id="resultTotal">₹0</span></span>
+                    <span>All Invoices</span>
+                </a>
+                <a href="/monthly-view.html" class="nav-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Monthly View</span>
+                </a>
+                <a href="/search.html" class="nav-item active">
+                    <i class="fas fa-search"></i>
+                    <span>Advanced Search</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="stats-summary">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Invoices</span>
+                        <span class="stat-value" id="totalInvoices">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Amount</span>
+                        <span class="stat-value" id="totalAmount">₹0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header" style="margin-bottom: 2rem;">
+                <h1>
+                    <i class="fas fa-search" style="color: var(--primary);"></i>
+                    Advanced Invoice Search
+                </h1>
+                <div class="nav-links">
+                    <a href="/dashboard.html" class="btn">
+                        <i class="fas fa-chart-line"></i> Dashboard
+                    </a>
+                    <a href="/" class="btn">
+                        <i class="fas fa-plus-circle"></i> New Invoice
+                    </a>
+                    <a href="/list.html" class="btn">
+                        <i class="fas fa-list"></i> List View
+                    </a>
+                    <a href="/monthly-view.html" class="btn">
+                        <i class="fas fa-calendar-alt"></i> Monthly View
+                    </a>
                 </div>
             </div>
 
-            <div class="results-table-container">
-                <table class="results-table">
-                    <thead>
-                        <tr>
-                            <th>Invoice No</th>
-                            <th>Company</th>
-                            <th>Consignee</th>
-                            <th>Date</th>
-                            <th>Amount</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody id="resultsBody">
-                        <tr>
-                            <td colspan="6" class="empty-state">
-                                <i class="fas fa-search"></i>
-                                <h3>Start your search</h3>
-                                <p>Use the filters above to find invoices</p>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+            <!-- Search Section -->
+            <div class="card">
+                <h2 class="card-title" style="margin-bottom: 2rem;">
+                    <i class="fas fa-filter"></i> Search Filters
+                </h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                    <!-- Basic Search -->
+                    <div class="form-group">
+                        <label><i class="fas fa-search"></i> Search Term</label>
+                        <input type="text" id="searchTerm" class="form-control" placeholder="Invoice number, company, consignee...">
+                    </div>
+
+                    <!-- Company Name -->
+                    <div class="form-group autocomplete-container">
+                        <label><i class="fas fa-building"></i> Company Name</label>
+                        <input type="text" id="companyName" class="form-control" placeholder="Filter by company" autocomplete="off">
+                        <div id="companySuggestions" class="suggestions-box"></div>
+                    </div>
+
+                    <!-- Consignee Name -->
+                    <div class="form-group autocomplete-container">
+                        <label><i class="fas fa-user"></i> Consignee Name</label>
+                        <input type="text" id="consigneeName" class="form-control" placeholder="Filter by consignee" autocomplete="off">
+                        <div id="consigneeSuggestions" class="suggestions-box"></div>
+                    </div>
+
+                    <!-- Invoice Number -->
+                    <div class="form-group">
+                        <label><i class="fas fa-hashtag"></i> Invoice Number</label>
+                        <input type="text" id="invoiceNumber" class="form-control" placeholder="Specific invoice number">
+                    </div>
+
+                    <!-- GST Number -->
+                    <div class="form-group">
+                        <label><i class="fas fa-id-card"></i> GST Number</label>
+                        <input type="text" id="gstNumber" class="form-control" placeholder="GSTIN">
+                    </div>
+
+                    <!-- Status Filter -->
+                    <div class="form-group">
+                        <label><i class="fas fa-flag"></i> Export Status</label>
+                        <select id="exportStatus" class="form-control">
+                            <option value="">All Status</option>
+                            <option value="exported">Exported</option>
+                            <option value="pending">Pending</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Date Range -->
+                <div style="margin-bottom: 2rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--dark); font-weight: 600;">
+                        <i class="fas fa-calendar"></i> Date Range
+                    </label>
+                    <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                        <input type="date" id="startDate" class="form-control" style="flex: 1;" placeholder="Start Date">
+                        <span style="color: var(--gray);">to</span>
+                        <input type="date" id="endDate" class="form-control" style="flex: 1;" placeholder="End Date">
+                    </div>
+                </div>
+
+                <!-- Amount Range -->
+                <div style="margin-bottom: 2rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--dark); font-weight: 600;">
+                        <i class="fas fa-rupee-sign"></i> Amount Range
+                    </label>
+                    <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                        <input type="number" id="minAmount" class="form-control" style="flex: 1;" placeholder="Min Amount" min="0" step="0.01">
+                        <span style="color: var(--gray);">to</span>
+                        <input type="number" id="maxAmount" class="form-control" style="flex: 1;" placeholder="Max Amount" min="0" step="0.01">
+                    </div>
+                </div>
+
+                <!-- Search Actions -->
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button class="btn" id="clearBtn">
+                        <i class="fas fa-times"></i> Clear Filters
+                    </button>
+                    <button class="btn btn-primary" id="searchBtn">
+                        <i class="fas fa-search"></i> Search Invoices
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                    <h3 style="color: var(--dark); display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-file-invoice" style="color: var(--primary);"></i>
+                        Search Results
+                    </h3>
+                    <div style="display: flex; gap: 2rem;">
+                        <span style="color: var(--gray);">Total: <span id="resultCount" style="font-weight: 600; color: var(--primary);">0</span></span>
+                        <span style="color: var(--gray);">Amount: <span id="resultTotal" style="font-weight: 600; color: var(--success);">₹0</span></span>
+                    </div>
+                </div>
+
+                <div class="items-table-container">
+                    <table class="invoices-table">
+                        <thead>
+                            <tr>
+                                <th>Invoice No</th>
+                                <th>Company</th>
+                                <th>Consignee</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsBody">
+                            <tr>
+                                <td colspan="7" style="text-align: center; padding: 3rem;">
+                                    <i class="fas fa-search" style="font-size: 3rem; color: var(--border); margin-bottom: 1rem;"></i>
+                                    <h3 style="color: var(--dark); margin-bottom: 0.5rem;">Start your search</h3>
+                                    <p style="color: var(--gray);">Use the filters above to find invoices</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
@@ -564,12 +222,143 @@
         const resultCount = document.getElementById('resultCount');
         const resultTotal = document.getElementById('resultTotal');
         const notification = document.getElementById('notification');
+        const totalInvoices = document.getElementById('totalInvoices');
+        const totalAmount = document.getElementById('totalAmount');
 
         let allInvoices = [];
         let searchTimeout;
+        let companySearchTimeout;
+        let consigneeSearchTimeout;
+
+        // Company suggestions
+        const companySuggestions = document.getElementById('companySuggestions');
+        const consigneeSuggestions = document.getElementById('consigneeSuggestions');
 
         // Load all invoices on page load
         document.addEventListener('DOMContentLoaded', loadAllInvoices);
+
+        // Setup autocomplete
+        if (companyName) {
+            companyName.addEventListener('input', function() {
+                clearTimeout(companySearchTimeout);
+                const searchTerm = this.value.trim();
+                
+                if (searchTerm.length < 2) {
+                    companySuggestions.classList.remove('active');
+                    return;
+                }
+                
+                companySearchTimeout = setTimeout(() => {
+                    fetchCompanySuggestions(searchTerm);
+                }, 300);
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!companyName.contains(e.target) && !companySuggestions.contains(e.target)) {
+                    companySuggestions.classList.remove('active');
+                }
+            });
+        }
+
+        if (consigneeName) {
+            consigneeName.addEventListener('input', function() {
+                clearTimeout(consigneeSearchTimeout);
+                const searchTerm = this.value.trim();
+                
+                if (searchTerm.length < 2) {
+                    consigneeSuggestions.classList.remove('active');
+                    return;
+                }
+                
+                consigneeSearchTimeout = setTimeout(() => {
+                    fetchConsigneeSuggestions(searchTerm);
+                }, 300);
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!consigneeName.contains(e.target) && !consigneeSuggestions.contains(e.target)) {
+                    consigneeSuggestions.classList.remove('active');
+                }
+            });
+        }
+
+        async function fetchCompanySuggestions(searchTerm) {
+            try {
+                const response = await fetch(`/api/companies?search=${encodeURIComponent(searchTerm)}`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    displayCompanySuggestions(result.data, searchTerm);
+                }
+            } catch (error) {
+                console.error('Error fetching companies:', error);
+            }
+        }
+
+        function displayCompanySuggestions(companies, term) {
+            if (!companies || companies.length === 0) {
+                companySuggestions.classList.remove('active');
+                return;
+            }
+
+            const regex = new RegExp(`(${term})`, 'gi');
+            
+            companySuggestions.innerHTML = companies.map(company => `
+                <div class="suggestion-item" onclick="selectCompany('${company.name.replace(/'/g, "\\'")}')">
+                    <div class="suggestion-main">${company.name.replace(regex, '<span class="suggestion-highlight">$1</span>')}</div>
+                    <div class="suggestion-subtext">
+                        <span><i class="fas fa-map-marker-alt"></i> ${company.addressLine1 || ''}</span>
+                    </div>
+                </div>
+            `).join('');
+            
+            companySuggestions.classList.add('active');
+        }
+
+        async function fetchConsigneeSuggestions(searchTerm) {
+            try {
+                const response = await fetch(`/api/consignees?search=${encodeURIComponent(searchTerm)}`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    displayConsigneeSuggestions(result.data, searchTerm);
+                }
+            } catch (error) {
+                console.error('Error fetching consignees:', error);
+            }
+        }
+
+        function displayConsigneeSuggestions(consignees, term) {
+            if (!consignees || consignees.length === 0) {
+                consigneeSuggestions.classList.remove('active');
+                return;
+            }
+
+            const regex = new RegExp(`(${term})`, 'gi');
+            
+            consigneeSuggestions.innerHTML = consignees.map(consignee => `
+                <div class="suggestion-item" onclick="selectConsignee('${consignee.name.replace(/'/g, "\\'")}')">
+                    <div class="suggestion-main">${consignee.name.replace(regex, '<span class="suggestion-highlight">$1</span>')}</div>
+                    <div class="suggestion-subtext">
+                        <span><i class="fas fa-map-marker-alt"></i> ${consignee.address1 || ''}</span>
+                    </div>
+                </div>
+            `).join('');
+            
+            consigneeSuggestions.classList.add('active');
+        }
+
+        window.selectCompany = function(name) {
+            companyName.value = name;
+            companySuggestions.classList.remove('active');
+            performSearch();
+        };
+
+        window.selectConsignee = function(name) {
+            consigneeName.value = name;
+            consigneeSuggestions.classList.remove('active');
+            performSearch();
+        };
 
         // Load all invoices
         async function loadAllInvoices() {
@@ -579,10 +368,19 @@
 
                 if (result.success) {
                     allInvoices = result.data;
+                    updateSidebarStats();
                 }
             } catch (error) {
                 showNotification('Error loading invoices: ' + error.message, 'error');
             }
+        }
+
+        function updateSidebarStats() {
+            const total = allInvoices.length;
+            const amount = allInvoices.reduce((sum, inv) => sum + (inv.totalAmount || 0), 0);
+            
+            if (totalInvoices) totalInvoices.textContent = total;
+            if (totalAmount) totalAmount.textContent = formatCurrency(amount);
         }
 
         // Show notification
@@ -624,9 +422,9 @@
             // Show loading state
             resultsBody.innerHTML = `
                 <tr>
-                    <td colspan="6" class="loading-state">
-                        <div class="spinner"></div>
-                        <p>Searching invoices...</p>
+                    <td colspan="7" style="text-align: center; padding: 3rem;">
+                        <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary);"></i>
+                        <p style="margin-top: 1rem; color: var(--gray);">Searching invoices...</p>
                     </td>
                 </tr>
             `;
@@ -646,9 +444,7 @@
                     filtered = filtered.filter(inv => 
                         (inv.invoiceNo && inv.invoiceNo.toLowerCase().includes(term)) ||
                         (inv.companyName && inv.companyName.toLowerCase().includes(term)) ||
-                        (inv.consigneeName && inv.consigneeName.toLowerCase().includes(term)) ||
-                        (inv.companyEmail && inv.companyEmail.toLowerCase().includes(term)) ||
-                        (inv.companyContact && inv.companyContact.includes(term))
+                        (inv.consigneeName && inv.consigneeName.toLowerCase().includes(term))
                     );
                 }
 
@@ -676,8 +472,7 @@
                 if (gstNumber.value) {
                     const term = gstNumber.value.toLowerCase();
                     filtered = filtered.filter(inv => 
-                        (inv.consigneeGST && inv.consigneeGST.toLowerCase().includes(term)) ||
-                        (inv.vatTin && inv.vatTin.toLowerCase().includes(term))
+                        (inv.consigneeGST && inv.consigneeGST.toLowerCase().includes(term))
                     );
                 }
 
@@ -727,10 +522,10 @@
             if (invoices.length === 0) {
                 resultsBody.innerHTML = `
                     <tr>
-                        <td colspan="6" class="empty-state">
-                            <i class="fas fa-search"></i>
-                            <h3>No results found</h3>
-                            <p>Try adjusting your search filters</p>
+                        <td colspan="7" style="text-align: center; padding: 3rem;">
+                            <i class="fas fa-search" style="font-size: 3rem; color: var(--border); margin-bottom: 1rem;"></i>
+                            <h3 style="color: var(--dark); margin-bottom: 0.5rem;">No results found</h3>
+                            <p style="color: var(--gray);">Try adjusting your search filters</p>
                         </td>
                     </tr>
                 `;
@@ -739,20 +534,59 @@
 
             // Display results with staggered animation
             resultsBody.innerHTML = invoices.map((invoice, index) => `
-                <tr onclick="viewInvoice('${invoice._id}')" style="animation-delay: ${index * 0.05}s">
+                <tr onclick="viewInvoice('${invoice._id}')" style="cursor: pointer; animation: fadeInUp 0.5s ease-out ${index * 0.05}s forwards; opacity: 0;">
                     <td><strong>${invoice.invoiceNo || 'N/A'}</strong></td>
                     <td>${invoice.companyName || 'N/A'}</td>
                     <td>${invoice.consigneeName || 'N/A'}</td>
                     <td>${formatDate(invoice.invoiceDate)}</td>
-                    <td><strong>${formatCurrency(invoice.totalAmount || 0)}</strong></td>
+                    <td><strong style="color: var(--success);">${formatCurrency(invoice.totalAmount || 0)}</strong></td>
                     <td>
                         <span class="status-badge ${invoice.pdfExported ? 'status-success' : 'status-error'}">
                             <i class="fas ${invoice.pdfExported ? 'fa-check-circle' : 'fa-clock'}"></i>
                             ${invoice.pdfExported ? 'Exported' : 'Pending'}
                         </span>
                     </td>
+                    <td>
+                        <button class="btn btn-small btn-primary" onclick="event.stopPropagation(); exportInvoice('${invoice._id}')" title="Export PDF">
+                            <i class="fas fa-file-pdf"></i>
+                        </button>
+                    </td>
                 </tr>
             `).join('');
+        }
+
+        // Export invoice
+        async function exportInvoice(id) {
+            try {
+                showNotification('Generating PDF...', 'info');
+                
+                const response = await fetch(`/api/invoices/${id}/export`);
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error || 'Export failed');
+                }
+                
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                
+                const contentDisposition = response.headers.get('Content-Disposition');
+                const filename = contentDisposition
+                    ? contentDisposition.split('filename=')[1].replace(/"/g, '')
+                    : `invoice-${id}.pdf`;
+                
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+                
+                showNotification('Invoice exported successfully', 'success');
+            } catch (error) {
+                showNotification(error.message, 'error');
+            }
         }
 
         // Clear all filters
@@ -770,10 +604,10 @@
 
             resultsBody.innerHTML = `
                 <tr>
-                    <td colspan="6" class="empty-state">
-                        <i class="fas fa-search"></i>
-                        <h3>Filters cleared</h3>
-                        <p>Use the filters above to find invoices</p>
+                    <td colspan="7" style="text-align: center; padding: 3rem;">
+                        <i class="fas fa-search" style="font-size: 3rem; color: var(--border); margin-bottom: 1rem;"></i>
+                        <h3 style="color: var(--dark); margin-bottom: 0.5rem;">Filters cleared</h3>
+                        <p style="color: var(--gray);">Use the filters above to find invoices</p>
                     </td>
                 </tr>
             `;
@@ -791,7 +625,6 @@
 
         // Event listeners
         searchBtn.addEventListener('click', performSearch);
-
         clearBtn.addEventListener('click', clearFilters);
 
         // Search on enter key
